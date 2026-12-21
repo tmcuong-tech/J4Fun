@@ -34,3 +34,8 @@
 * **Phân biệt Độ tin cậy & Bảo vệ**: **Độ tin cậy (Reliability)** bảo vệ dữ liệu khỏi hư hỏng vật lý (thông qua sao lưu/backup); **Bảo vệ (Protection)** kiểm soát quyền truy cập hợp lệ của người dùng.
 * **Danh sách Kiểm soát Truy cập (Access Control List - ACL)**: Chỉ định rõ ràng danh sách người dùng và các quyền hạn tương ứng cho từng file.
 * **Cơ chế Quyền 9-bit trong UNIX**: Phân chia quyền thành 3 nhóm đối tượng: **Owner** (Chủ sở hữu), **Group** (Nhóm), và **Others/World** (Người dùng khác). Mỗi nhóm gồm 3 bít quyền tương ứng: `r` (read - đọc), `w` (write - ghi), và `x` (execute - thực thi).
+
+#### **Ghi nhớ trọng tâm**
+* Thư mục ánh xạ tên dễ đọc sang thông tin file; đường dẫn tuyệt đối bắt đầu từ gốc, còn đường dẫn tương đối được diễn giải từ thư mục hiện tại.
+* `open()` giúp kernel tra cứu file và tạo trạng thái mở để các thao tác đọc/ghi tiếp theo dùng lại. Quyền truy cập được kiểm tra trong quá trình mở và thao tác file.
+* Liên kết trong đồ thị thư mục cho phép chia sẻ file nhưng cần xử lý vòng lặp và việc xóa đối tượng được tham chiếu; bảo vệ file xác định ai được phép thực hiện thao tác nào.

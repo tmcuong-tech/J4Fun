@@ -49,3 +49,7 @@
 * Khi máy tính bật nguồn hoặc khởi động lại, **Bootstrap program** (trong ROM/firmware) khởi tạo phần cứng và nạp **Boot Loader** từ đĩa cứng (boot block) vào bộ nhớ.
 * **Boot Loader** tiến hành nạp kernel của hệ điều hành vào RAM, khởi tạo các tài nguyên hệ thống và chạy các tiến trình đầu tiên (như `init` hoặc `systemd`).
 
+#### **Ghi nhớ trọng tâm**
+* Ứng dụng thường gọi API; thư viện thực thi ánh xạ yêu cầu phù hợp thành system call để kernel kiểm tra quyền và thao tác tài nguyên.
+* Cơ chế và chính sách nên được tách riêng: cơ chế cung cấp khả năng thực hiện, còn chính sách quyết định cách dùng khả năng đó.
+* Các kiến trúc kernel đánh đổi giữa hiệu năng, độ cô lập và khả năng bảo trì; không có một cấu trúc tối ưu cho mọi mục tiêu.

@@ -53,3 +53,8 @@ Khi không gian địa chỉ logic lên tới 32-bit hoặc 64-bit, Bảng trang
 #### **7. Tráo đổi (Swapping)**
 * **Nguyên lý**: Tiến trình (hoặc một phần của tiến trình) có thể bị tạm thời đưa ra bộ lưu trữ thứ cấp (**Backing store**) và nạp lại vào bộ nhớ RAM sau đó.
 * **Tác dụng**: Cho phép tổng không gian địa chỉ của tất cả tiến trình vượt quá dung lượng bộ nhớ vật lý thực tế của hệ thống, giúp nâng cao mức độ đa chương trình (degree of multiprogramming).
+
+#### **Ghi nhớ trọng tâm**
+* MMU chuyển địa chỉ logic thành địa chỉ vật lý khi chạy; nhờ đó tiến trình có không gian địa chỉ riêng và hệ điều hành có thể bảo vệ vùng nhớ.
+* Paging chia địa chỉ thành số trang và offset, còn segmentation biểu diễn các vùng logic có kích thước khác nhau. Paging tránh phân đoạn ngoại nhưng có thể lãng phí phần cuối trang.
+* TLB lưu các ánh xạ trang vừa dùng để giảm thời gian tra bảng trang. Nếu trang chưa ở RAM, virtual memory ở chương 10 xử lý page fault và nạp trang cần thiết.

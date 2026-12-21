@@ -46,3 +46,8 @@ Khi bộ nhớ hết khung trang trống, hệ điều hành phải chọn một
 Khác với tiến trình người dùng, bộ nhớ dành cho Kernel đòi hỏi cấp phát các vùng nhớ liên tục vật lý cho các cấu trúc dữ liệu có kích thước khác nhau:
 * **Hệ thống Buddy (Buddy System)**: Cấp phát bộ nhớ theo các khối có kích thước là lũy thừa của 2 (4 KB, 8 KB, 16 KB...). Hỗ trợ kỹ thuật gôm cụm (**Coalescing**) gộp các khối Buddy liền kề nhanh chóng khi giải phóng, nhưng dễ mắc phân đoạn nội (Internal Fragmentation).
 * **Cấp phát Slab (Slab Allocation)**: Sử dụng các **Cache** cho từng cấu trúc dữ liệu kernel cụ thể (như semaphore, process descriptor), mỗi Cache chứa các **Objects** thuộc các **Slab** (tập hợp các trang liên tục vật lý). Giúp triệt tiêu phân đoạn nội và nâng cao tốc độ cấp phát.
+
+#### **Ghi nhớ trọng tâm**
+* Demand paging chỉ nạp trang khi cần, giúp chạy chương trình mà không phải đưa toàn bộ nội dung vào RAM; đổi lại, page fault có thể gây độ trễ I/O lớn.
+* Thuật toán thay thế quyết định trang nào rời RAM khi hết frame. OPT là mốc lý thuyết, LRU tận dụng lịch sử truy cập, còn Clock xấp xỉ LRU với chi phí thấp.
+* Thrashing thường báo hiệu tiến trình không có đủ frame cho tập trang đang hoạt động. Working-set model giúp ước lượng nhu cầu này để tránh cấp quá nhiều tiến trình cùng lúc.

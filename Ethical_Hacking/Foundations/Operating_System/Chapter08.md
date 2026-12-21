@@ -51,3 +51,8 @@ Yêu cầu tiến trình khai báo trước **số lượng tài nguyên tối �
      * **Chọn nạn nhân (Victim selection)**: Lựa chọn tiến trình/tài nguyên bị thu hồi để tối thiểu hóa chi phí.
      * **Khôi phục trạng thái (Rollback)**: Đưa tiến trình bị trưng dụng quay về trạng thái an toàn trước đó hoặc khởi động lại.
      * **Đói tài nguyên (Starvation)**: Đảm bảo một tiến trình không liên tục bị chọn làm nạn nhân (ví dụ: đưa số lần rollback vào công thức tính chi phí).
+
+#### **Ghi nhớ trọng tâm**
+* Bốn điều kiện deadlock phải cùng tồn tại. Phòng ngừa phá vỡ ít nhất một điều kiện; né tránh kiểm tra trạng thái sau cấp phát; phát hiện và phục hồi cho phép bế tắc xảy ra rồi xử lý.
+* Trạng thái không an toàn chưa chắc đã deadlock, nhưng không còn bảo đảm có thứ tự hoàn tất an toàn cho mọi tiến trình.
+* Khi chỉ có một thể hiện của mỗi loại tài nguyên, chu trình trong đồ thị cấp phát xác nhận deadlock; với nhiều thể hiện, chu trình chưa đủ để kết luận.

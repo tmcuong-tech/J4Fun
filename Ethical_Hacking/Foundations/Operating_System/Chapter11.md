@@ -43,3 +43,8 @@
   * **RAID 5**: Phân mảnh dữ liệu kết hợp bít kiểm tra tính chẵn lẻ phân tán (Distributed Parity); tiết kiệm dung lượng đĩa hơn RAID 1 mà vẫn cho phép khôi phục khi có 1 đĩa bị sập.
   * **RAID 6**: Sử dụng hai bít kiểm tra tính chẵn lẻ độc lập, giúp hệ thống chịu được hỏng hóc đồng thời của 2 ổ đĩa.
   * **RAID 0+1 & RAID 1+0**: Kết hợp phân mảnh (striping) và soi gương (mirroring) để tối ưu cả hiệu năng lẫn độ tin cậy.
+
+#### **Ghi nhớ trọng tâm**
+* Thời gian truy cập HDD phụ thuộc đáng kể vào chuyển đầu đọc và độ trễ quay; SSD không có các chi phí cơ học này nên cách lập lịch cần xét đặc tính thiết bị.
+* SCAN và C-SCAN giảm quãng đường đầu đọc bằng cách gom yêu cầu theo hướng di chuyển; SSTF có thể bỏ đói yêu cầu ở xa.
+* RAID tăng hiệu năng hoặc khả năng chịu lỗi tùy cấp độ, nhưng không thay thế backup vì lỗi xóa nhầm hay hỏng dữ liệu logic có thể lan sang các bản sao.

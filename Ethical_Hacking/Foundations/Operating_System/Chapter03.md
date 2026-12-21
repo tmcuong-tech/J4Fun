@@ -64,3 +64,8 @@
 * **Đường ống (Pipes)**:
   * **Ordinary Pipes**: Đơn hướng (unidirectional), bắt buộc phải có quan hệ cha - con giữa các tiến trình.
   * **Named Pipes (FIFOs)**: Song hướng, cho phép các tiến trình không có quan hệ cha - con giao tiếp và tồn tại như một file trong hệ thống.
+
+#### **Ghi nhớ trọng tâm**
+* PCB lưu trạng thái để hệ điều hành có thể tạm dừng rồi tiếp tục tiến trình; context switch cần lưu và khôi phục trạng thái CPU.
+* Tiến trình ở trạng thái ready đang chờ CPU, còn tiến trình waiting đang chờ một sự kiện như I/O hoàn tất. Hai trạng thái này không đồng nghĩa.
+* IPC qua bộ nhớ chia sẻ thường nhanh sau khi thiết lập nhưng cần đồng bộ; truyền thông điệp làm rõ việc trao đổi và hữu ích khi các tiến trình không chia sẻ cùng không gian địa chỉ.

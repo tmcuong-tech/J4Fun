@@ -4,14 +4,14 @@ Notes and learning materials based on *Computer Networking: A Top-Down Approach*
 
 ## Table of Contents
 
-- [Chapter 1](Chapter01.md)
-- [Chapter 2](Chapter02.md)
-- [Chapter 3](Chapter03.md)
-- [Chapter 4](Chapter04.md)
-- [Chapter 5](Chapter05.md)
-- [Chapter 6](Chapter06.md)
-- [Chapter 7](Chapter07.md)
-- [Chapter 8](Chapter08.md)
+- [Chapter 1](Chapter01.md) - *Introduction*
+- [Chapter 2](Chapter02.md) - *The Application Layer*
+- [Chapter 3](Chapter03.md) - *The Transport Layer*
+- [Chapter 4](Chapter04.md) - *The Network Layer: Data Plane*
+- [Chapter 5](Chapter05.md) - *The Network Layer: Control Plane*
+- [Chapter 6](Chapter06.md) - *The Link Layer and LANs*
+- [Chapter 7](Chapter07.md) - *Wireless and Mobile Networks*
+- [Chapter 8](Chapter08.md) - *Network Security*
 - [Chapter 9](Chapter09.md)
 
 ### Lecture Slides

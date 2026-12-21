@@ -43,3 +43,8 @@ Quá trình xử lý một lời gọi đọc dữ liệu blocking (`read()`) di
 * Giảm số lần chuyển ngữ cảnh (context switches) và số lần sao chép dữ liệu (data copying) trong bộ nhớ.
 * Giảm tần suất ngắt bằng cách chuyển khối dữ liệu lớn hoặc dùng DMA.
 * Di chuyển các chỉ thị xử lý từ cấp ứng dụng xuống kernel, trình điều khiển, và cuối cùng là đóng gói thẳng vào phần cứng (hardware controller) để đạt hiệu năng tối đa.
+
+#### **Ghi nhớ trọng tâm**
+* Polling khiến CPU chủ động chờ; interrupt cho phép CPU làm việc khác đến khi thiết bị báo xong; DMA phù hợp truyền khối lớn vì giảm việc CPU phải xử lý từng byte.
+* Buffer điều hòa tốc độ và kích thước truyền dữ liệu, còn cache giữ bản sao để tăng tốc truy cập lặp lại. Hai cơ chế có thể cùng xuất hiện nhưng phục vụ mục đích khác nhau.
+* Blocking, nonblocking và asynchronous I/O mô tả cách tiến trình chờ hoặc nhận kết quả; lựa chọn phù hợp phụ thuộc vào yêu cầu phản hồi và cấu trúc ứng dụng.

@@ -60,3 +60,8 @@
 * **Windows**: Sử dụng các **Dispatcher Objects** (Mutexes, Semaphores, Events, Timers) với hai trạng thái *signaled* (sẵn sàng) và *nonsignaled* (bận).
 * **Linux**: Cung cấp Mutex locks, Spinlocks, Semaphores và cơ chế cấm kernel preemption trên máy đơn bộ xử lý.
 * **POSIX Pthreads**: Cung cấp API chuẩn gồm `pthread_mutex_t`, biến điều kiện, và POSIX Semaphores (`sem_t`, `sem_wait()`, `sem_post()`).
+
+#### **Ghi nhớ trọng tâm**
+* Race condition xuất hiện khi kết quả phụ thuộc vào thứ tự xen kẽ của các thao tác; miền găng xác định phần truy cập dữ liệu chung cần được bảo vệ.
+* Mutual exclusion ngăn truy cập đồng thời, progress tránh trì hoãn không cần thiết, còn bounded waiting hạn chế starvation. Một giải pháp đúng cần thỏa cả ba.
+* Mutex phù hợp để bảo vệ miền găng; semaphore còn có thể đếm số lượng tài nguyên. Thứ tự khóa và cách giải phóng cần được thiết kế cẩn thận để tránh deadlock.

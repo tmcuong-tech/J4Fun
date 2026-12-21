@@ -45,3 +45,8 @@ Giao việc tạo và quản lý luồng cho trình biên dịch và môi trư�
 #### **8. Hỗ trợ Luồng trong Hệ điều hành Thực tế**
 * **Windows**: Ánh xạ luồng 1-to-1 giữa luồng người dùng và luồng nhân. Mỗi luồng có một ID, tập thanh ghi, stack người dùng và stack nhân.
 * **Linux**: Không phân biệt rõ rệt giữa tiến trình và luồng, gọi chung mỗi đơn vị thực thi là một tác vụ (`task_struct`). Hệ thống sử dụng lời gọi `clone()` với các cờ điều khiển mức độ chia sẻ tài nguyên.
+
+#### **Ghi nhớ trọng tâm**
+* Các luồng trong cùng tiến trình dùng chung dữ liệu và tài nguyên, nhưng mỗi luồng cần stack, thanh ghi và con trỏ lệnh riêng.
+* Đồng thời (concurrency) nói về nhiều tác vụ cùng tiến triển; song song (parallelism) yêu cầu các tác vụ thực thi thật sự cùng lúc trên nhiều lõi.
+* Chia sẻ dữ liệu làm luồng nhẹ hơn tiến trình nhưng cũng tạo nguy cơ race condition, nên cần phối hợp với các công cụ đồng bộ ở chương 6 và 7.

@@ -43,3 +43,8 @@ Hệ thống file được tổ chức theo các lớp từ mức ứng dụng n
 * **Cơ chế Nhật trình (Log-Structured / Journaling)**: Ghi lại các thao tác sửa đổi metadata vào log trước khi cập nhật thực tế, giúp khôi phục hệ thống tệp nhanh chóng sau sự cố sập hệ thống (crash).
 * **Tính năng Nâng cao (WAFL, ZFS)**: Hỗ trợ cơ chế chụp ảnh điểm thời gian (Snapshots), Nhân bản (Clones), và Sao chép qua mạng (Replication) để bảo vệ dữ liệu khi gặp thảm họa.
 * **Cấp phát Slab (Slab Allocation trong Linux)**: Dành riêng cho dữ liệu nhân (kernel data structures); một Slab gồm các trang liên tục vật lý, duy trì Cache lưu các đối tượng (Objects) như `inode`, `file` giúp loại bỏ phân đoạn nội và tăng tốc độ khởi tạo.
+
+#### **Ghi nhớ trọng tâm**
+* VFS cung cấp giao diện chung để ứng dụng dùng nhiều hệ thống file mà không cần biết chi tiết từng cách triển khai.
+* Contiguous allocation hỗ trợ truy cập nhanh nhưng khó mở rộng; linked allocation dễ tăng kích thước nhưng truy cập ngẫu nhiên kém; indexed allocation hỗ trợ truy cập trực tiếp với chi phí lưu chỉ mục.
+* Journaling ghi nhận thay đổi trước khi cập nhật cấu trúc chính để hỗ trợ phục hồi sau sự cố. Đây là cơ chế phục hồi, không phải bản sao lưu dữ liệu.

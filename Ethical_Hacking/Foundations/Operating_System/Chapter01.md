@@ -36,3 +36,8 @@
 * **Bảo vệ (Protection)**: Kiểm soát quyền truy cập của tiến trình hoặc người dùng đối với tài nguyên hệ thống.
 * **Bảo mật (Security)**: Bảo vệ hệ thống khỏi các mối đe dọa và tấn công bên trong lẫn bên ngoài.
 * **Ảo hóa (Virtualization)**: Trừu tượng hóa phần cứng máy tính thành nhiều môi trường thực thi độc lập (các máy ảo - Virtual Machines).
+
+#### **Ghi nhớ trọng tâm**
+* Hệ điều hành vừa cung cấp môi trường thuận tiện cho ứng dụng, vừa phân chia tài nguyên có giới hạn và bảo vệ hệ thống khỏi truy cập sai.
+* Ngắt phần cứng thường báo sự kiện từ thiết bị; trap/exception phát sinh do chương trình hoặc do yêu cầu system call. Cả hai đều chuyển quyền xử lý sang kernel.
+* User mode giới hạn quyền của ứng dụng. Kernel mode thực hiện thao tác đặc quyền thay mặt ứng dụng thông qua system call.

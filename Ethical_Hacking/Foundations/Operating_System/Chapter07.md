@@ -33,3 +33,9 @@
   * Tích hợp từ khóa `synchronized` đảm bảo tương hỗ loại trừ trên phương thức hoặc khối lệnh dựa trên khóa nội tại (intrinsic lock/monitor lock) của đối tượng.
   * Cung cấp các phương thức `wait()` và `notify()` tương tự cơ chế Monitor.
   * Cung cấp gói mở rộng `java.util.concurrent` hỗ trợ các công cụ nâng cao như `ReentrantLock`, `Condition`, `Semaphore`, và các đếm chốt.
+
+#### **Ghi nhớ trọng tâm**
+* Với producer–consumer, `empty` và `full` điều phối số ô trống/đầy, còn `mutex` bảo vệ thao tác cập nhật vùng đệm. Thứ tự chờ semaphore phải nhất quán để tránh deadlock.
+* Bài toán readers–writers cho phép nhiều reader cùng truy cập, nhưng writer cần quyền độc quyền; cách ưu tiên reader có thể khiến writer bị chờ vô hạn.
+* Bài toán triết gia ăn tối minh họa cách tranh chấp tài nguyên cục bộ có thể tạo thành chờ vòng tròn. Monitor có thể kiểm tra trạng thái hàng xóm trước khi cho phép ăn.
+* API khác nhau về tên gọi, nhưng vẫn cần bảo vệ dữ liệu chung, chờ đúng điều kiện và đánh thức luồng phù hợp.

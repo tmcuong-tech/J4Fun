@@ -60,3 +60,8 @@
 * **Cấu trúc Dải Độ ưu tiên trong Linux**:
   * *Dải Real-time*: Từ 0 đến 99 (độ ưu tiên tĩnh cao nhất).
   * *Dải Normal (Non-real-time)*: Từ 100 đến 139, tương ứng với giá trị `nice` từ -20 đến +19.
+
+#### **Ghi nhớ trọng tâm**
+* Chọn thuật toán định thời là cân bằng giữa thời gian chờ, phản hồi, thông lượng và tính công bằng; cải thiện một tiêu chí có thể làm tiêu chí khác kém đi.
+* SJF giảm thời gian chờ trung bình khi biết burst kế tiếp, còn RR phù hợp chia sẻ thời gian và phản hồi tương tác.
+* Định thời thời gian thực cần xét deadline và khả năng đáp ứng hạn chót; độ ưu tiên cao tự nó không bảo đảm tác vụ hoàn thành đúng hạn.
