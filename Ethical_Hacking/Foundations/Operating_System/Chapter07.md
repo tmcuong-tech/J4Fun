@@ -3,7 +3,7 @@
 #### **1. Các Bài toán Đồng bộ hóa Kinh điển (Classic Synchronization Problems)**
 * Các bài toán này đóng vai trò là mô hình chuẩn để kiểm thử và đánh giá hiệu quả của hầu hết các cơ chế đồng bộ hóa mới.
 * **Bài toán Vùng đệm Giới hạn (The Bounded-Buffer Problem / Producer–Consumer)**:
-  * Mô hình hóa việc chia sẻ vùng đệm cố định gồm \\(N\\) ô giữa tiến trình sản xuất (Producer) và tiến trình tiêu thụ (Consumer).
+  * Mô hình hóa việc chia sẻ vùng đệm cố định gồm `N` ô giữa tiến trình sản xuất (Producer) và tiến trình tiêu thụ (Consumer).
   * *Quản lý bằng 3 Semaphore*:
     * `mutex = 1`: Semaphore nhị phân bảo vệ tương hỗ loại trừ khi truy cập vùng đệm.
     * `empty = N`: Counting semaphore đếm số lượng ô trống còn lại.

@@ -49,14 +49,14 @@
 * **Phân loại**:
   * **Soft Real-Time**: Đảm bảo các tiến trình thời gian thực nhận độ ưu tiên cao nhất nhưng không cam kết deadline nghiêm ngặt.
   * **Hard Real-Time**: Bắt buộc tác vụ phải hoàn thành trước thời hạn (deadline).
-* **Đặc tính Tác vụ Định kỳ**: Xác định bởi thời gian tính toán \\(t\\), deadline \\(d\\), và chu kỳ \\(p\\) với tốc độ thực thi \\(1/p\\).
+* **Đặc tính Tác vụ Định kỳ**: Xác định bởi thời gian tính toán `t`, deadline `d`, và chu kỳ `p` với tốc độ thực thi `1/p`.
 * **Các thuật toán chính**:
-  * **Rate-Monotonic Scheduling (RMS)**: Lập lịch ưu tiên tĩnh, tác vụ có chu kỳ \\(p\\) ngắn hơn nhận độ ưu tiên cao hơn.
+  * **Rate-Monotonic Scheduling (RMS)**: Lập lịch ưu tiên tĩnh, tác vụ có chu kỳ `p` ngắn hơn nhận độ ưu tiên cao hơn.
   * **Earliest-Deadline-First (EDF)**: Lập lịch ưu tiên động, tác vụ có deadline gần nhất nhận độ ưu tiên cao nhất.
 
 #### **5. Định thời trong Hệ điều hành Thực tế (Linux)**
 * **Completely Fair Scheduler (CFS)**: Thuật toán mặc định từ phiên bản Linux kernel 2.6.23.
-* **Cơ chế phân chia công bằng**: CFS chia đều thời gian CPU cho \\(N\\) tiến trình chạy đồng thời (mỗi tiến trình nhận tỷ lệ \\(1/N\\)), sau đó điều chỉnh trọng số dựa trên giá trị `nice`.
+* **Cơ chế phân chia công bằng**: CFS chia đều thời gian CPU cho `N` tiến trình chạy đồng thời (mỗi tiến trình nhận tỷ lệ `1/N`), sau đó điều chỉnh trọng số dựa trên giá trị `nice`.
 * **Cấu trúc Dải Độ ưu tiên trong Linux**:
   * *Dải Real-time*: Từ 0 đến 99 (độ ưu tiên tĩnh cao nhất).
   * *Dải Normal (Non-real-time)*: Từ 100 đến 139, tương ứng với giá trị `nice` từ -20 đến +19.

@@ -13,7 +13,7 @@
   * **Exit section**: Đoạn mã giải phóng quyền sau khi ra khỏi miền găng.
   * **Remainder section**: Đoạn mã còn lại không liên quan đến dữ liệu chia sẻ.
 * **3 Điều kiện Bắt buộc của Giải pháp Miền găng**:
-  1. **Tương hỗ loại trừ (Mutual Exclusion)**: Nếu tiến trình \\(P_i\\) đang thực thi trong miền găng của nó, không có tiến trình nào khác được phép thực thi trong miền găng.
+  1. **Tương hỗ loại trừ (Mutual Exclusion)**: Nếu tiến trình `P_i` đang thực thi trong miền găng của nó, không có tiến trình nào khác được phép thực thi trong miền găng.
   2. **Tiến triển (Progress)**: Nếu không có tiến trình nào trong miền găng và có tiến trình muốn vào, chỉ những tiến trình không nằm ở *Remainder section* mới được tham gia quyết định tiến trình tiếp theo được vào, và quyết định này không thể bị trì hoãn vô hạn.
   3. **Chờ có giới hạn (Bounded Waiting)**: Phải có giới hạn số lần các tiến trình khác được vào miền găng sau khi một tiến trình đã phát yêu cầu và trước khi yêu cầu đó được chấp nhận (tránh hiện tượng đói tài nguyên - starvation).
 * **Xử lý ở Kernel Mode**:
@@ -21,9 +21,9 @@
   * *Preemptive Kernel*: Cho phép tiến trình ở kernel mode bị trưng dụng, giúp hệ thống phản hồi nhanh hơn nhưng đòi hỏi thiết kế cẩn thận để tránh race condition.
 
 #### **3. Giải pháp Phần mềm: Giải thuật Peterson (Peterson's Solution)**
-* **Đặc điểm**: Là giải pháp phần mềm cổ điển giải quyết bài toán miền găng cho 2 tiến trình (\\(P_0\\) và \\(P_1\\)).
+* **Đặc điểm**: Là giải pháp phần mềm cổ điển giải quyết bài toán miền găng cho 2 tiến trình (`P_0` và `P_1`).
 * **Dữ liệu Chia sẻ**:
-  * `int turn;` — Chỉ ra tiến trình nào được phép vào miền găng (`turn == i` thì \\(P_i\\) được vào).
+  * `int turn;` — Chỉ ra tiến trình nào được phép vào miền găng (`turn == i` thì `P_i` được vào).
   * `boolean flag;` — Mảng báo hiệu tiến trình đã sẵn sàng vào miền găng (`flag[i] == true`).
 * **Hạn chế hiện đại**: Thỏa mãn lý thuyết cả 3 điều kiện nhưng trên phần cứng hiện đại có cơ chế tự động đổi thứ tự chỉ thị lệnh (instruction reordering), Peterson cần bổ sung các **rào cản bộ nhớ (Memory Barriers)** mới đảm bảo chạy đúng.
 
@@ -42,12 +42,12 @@
   * *Ứng dụng*: Tối ưu trên hệ thống đa lõi khi thời gian giữ khóa ngắn.
 
 #### **6. Đèn tín hiệu (Semaphores)**
-* **Khái niệm**: Công cụ đồng bộ hóa dựa trên biến số nguyên \\(S\\), chỉ được truy cập qua 2 phép toán nguyên tử: `wait()` (hoặc \\(P\\)) và `signal()` (hoặc \\(V\\)).
+* **Khái niệm**: Công cụ đồng bộ hóa dựa trên biến số nguyên `S`, chỉ được truy cập qua 2 phép toán nguyên tử: `wait()` (hoặc `P`) và `signal()` (hoặc `V`).
 * **Phân loại**:
-  * **Counting Semaphore**: Số nguyên không giới hạn, dùng để quản lý tài nguyên có \\(N\\) thể hiện sẵn có.
+  * **Counting Semaphore**: Số nguyên không giới hạn, dùng để quản lý tài nguyên có `N` thể hiện sẵn có.
   * **Binary Semaphore**: Chỉ nhận giá trị 0 hoặc 1 (hoạt động tương tự Mutex).
 * **Cài đặt Không Bận chờ (Non-busy-waiting Implementation)**:
-  * Khi tiến trình thực hiện `wait()` mà \\(S \le 0\\), tiến trình sẽ tự chặn mình (`block()`) và chuyển sang hàng đợi chờ.
+  * Khi tiến trình thực hiện `wait()` mà `S ≤ 0`, tiến trình sẽ tự chặn mình (`block()`) và chuyển sang hàng đợi chờ.
   * Khi tiến trình khác gọi `signal()`, tiến trình bị chặn được đánh thức (`wakeup()`) chuyển về Ready queue.
 
 #### **7. Monitor (Giám sát viên)**

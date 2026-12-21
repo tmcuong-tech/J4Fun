@@ -37,7 +37,7 @@ Khi bộ nhớ hết khung trang trống, hệ điều hành phải chọn một
 #### **5. Trì trệ Hệ thống (Thrashing) & Mô hình Tập làm việc (Working-Set Model)**
 * **Trì trệ (Thrashing)**: Tình trạng tiến trình dành **nhiều thời gian cho việc đổi trang (paging) hơn là thực thi lệnh**.
 * **Nguyên nhân**: Xảy ra khi số khung trang được cấp không đủ cho nhu cầu của tiến trình; mức sử dụng CPU giảm mạnh khiến bộ lập lịch hệ điều hành tiếp tục tăng mức độ đa chương trình, làm hệ thống ngập trong hàng đợi đổi trang.
-* **Mô hình Tập làm việc (Working-Set Model)**: Dựa trên tính cục bộ (locality) của chương trình, định nghĩa cửa sổ làm việc \\(\Delta\\) để xác định tập các trang đang được sử dụng chủ động và cấp đủ số khung trang tương ứng để ngăn ngừa hiện tượng Thrashing.
+* **Mô hình Tập làm việc (Working-Set Model)**: Dựa trên tính cục bộ (locality) của chương trình, định nghĩa cửa sổ làm việc `Δ` để xác định tập các trang đang được sử dụng chủ động và cấp đủ số khung trang tương ứng để ngăn ngừa hiện tượng Thrashing.
 
 #### **6. Tệp Ánh xạ Bộ nhớ (Memory-Mapped Files)**
 * Ánh xạ các khối tệp trên đĩa trực tiếp vào không gian địa chỉ ảo của tiến trình, cho phép đọc/ghi tệp thông qua các thao tác truy cập bộ nhớ thông thường thay vì gọi các hàm system call `read()` và `write()`.

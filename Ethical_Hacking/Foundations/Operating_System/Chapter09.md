@@ -28,7 +28,7 @@
   * Bộ nhớ vật lý được chia thành các khối cố định gọi là **Khung trang (Frame)**.
   * Bộ nhớ logic được chia thành các khối cùng kích thước gọi là **Trang (Page)**. Kích thước trang luôn là lũy thừa của 2 (thường từ 4 KB đến vài MB).
 * **Cấu trúc Địa chỉ Logic**:
-  * Bao gồm 2 phần: **Page number (\\(p\\))** làm chỉ mục tra Bảng trang, và **Page offset (\\(d\\))** chỉ khoảng lệch vị trí dữ liệu trong trang.
+  * Bao gồm 2 phần: **Page number (`p`)** làm chỉ mục tra Bảng trang, và **Page offset (`d`)** chỉ khoảng lệch vị trí dữ liệu trong trang.
 * **Bảng trang (Page Table)**: Lưu trữ địa chỉ cơ sở của từng khung trang vật lý trong RAM; kết hợp chỉ số frame với offset để tạo địa chỉ vật lý.
 * **Bít Valid-Invalid**: Gán kèm mỗi mục trong Bảng trang để kiểm tra trang tương ứng có nằm trong không gian địa chỉ hợp lệ của tiến trình hay không.
 

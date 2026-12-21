@@ -6,12 +6,12 @@
   1. **Tương hỗ loại trừ (Mutual Exclusion)**: Ít nhất một tài nguyên phải được giữ ở chế độ không thể chia sẻ (chỉ duy nhất một tiến trình được sử dụng tài nguyên tại một thời điểm).
   2. **Giữ và Chờ (Hold and Wait)**: Tiến trình phải đang nắm giữ ít nhất một tài nguyên và chờ xin cấp thêm tài nguyên mới mà tiến trình khác đang giữ.
   3. **Không trưng dụng (No Preemption)**: Tài nguyên không thể bị hệ điều hành thu hồi giữa chừng; tài nguyên chỉ được giải phóng tự nguyện bởi tiến trình đang giữ sau khi hoàn thành tác vụ.
-  4. **Chờ vòng tròn (Circular Wait)**: Tồn tại một tập hợp tiến trình chờ đợi vòng tròn \\(\{P_0, P_1, ..., P_n\}\\), trong đó \\(P_0\\) chờ tài nguyên do \\(P_1\\) giữ, \\(P_1\\) chờ tài nguyên do \\(P_2\\) giữ, ..., và \\(P_n\\) chờ tài nguyên do \\(P_0\\) giữ.
+  4. **Chờ vòng tròn (Circular Wait)**: Tồn tại một tập hợp tiến trình chờ đợi vòng tròn `{P_0, P_1, ..., P_n}`, trong đó `P_0` chờ tài nguyên do `P_1` giữ, `P_1` chờ tài nguyên do `P_2` giữ, ..., và `P_n` chờ tài nguyên do `P_0` giữ.
 
 #### **2. Đồ thị Cấp phát Tài nguyên (Resource-Allocation Graph - RAG)**
-* **Mô hình hóa hệ thống**: Đồ thị có hướng gồm tập các đỉnh \\(V\\) phân thành tập tiến trình \\(P\\) và tập loại tài nguyên \\(R\\).
-  * **Cung yêu cầu (Request edge)**: \\(P_i \rightarrow R_j\\) biểu thị tiến trình \\(P_i\\) đang chờ cấp tài nguyên \\(R_j\\).
-  * **Cung gán (Assignment edge)**: \\(R_j \rightarrow P_i\\) biểu thị tài nguyên \\(R_j\\) đã được gán/cấp cho tiến trình \\(P_i\\).
+* **Mô hình hóa hệ thống**: Đồ thị có hướng gồm tập các đỉnh `V` phân thành tập tiến trình `P` và tập loại tài nguyên `R`.
+  * **Cung yêu cầu (Request edge)**: `P_i → R_j` biểu thị tiến trình `P_i` đang chờ cấp tài nguyên `R_j`.
+  * **Cung gán (Assignment edge)**: `R_j → P_i` biểu thị tài nguyên `R_j` đã được gán/cấp cho tiến trình `P_i`.
 * **Quy tắc Chu trình trên Đồ thị (Cycle Rule)**:
   * Nếu đồ thị **không chứa chu trình**: Hệ thống chắc chắn không bị bế tắc.
   * Nếu đồ thị **chứa chu trình**:
@@ -33,9 +33,9 @@ Triệt tiêu ít nhất 1 trong 4 điều kiện bắt buộc gây bế tắc:
 
 #### **5. Né tránh Bế tắc (Deadlock Avoidance)**
 Yêu cầu tiến trình khai báo trước **số lượng tài nguyên tối đa (maximum demand)** mà nó có thể yêu cầu trong suốt quá trình hoạt động.
-* **Trạng thái An toàn (Safe State)**: Một trạng thái được gọi là an toàn nếu hệ thống tìm được ít nhất một **Chuỗi an toàn (Safe Sequence)** \\(\langle P_1, P_2, ..., P_n \rangle\\) sao cho nhu cầu tài nguyên của \\(P_i\\) có thể được đáp ứng bởi tài nguyên hiện rảnh cộng với tài nguyên đang do các tiến trình trước đó \\(P_j (j < i)\\) nắm giữ.
+* **Trạng thái An toàn (Safe State)**: Một trạng thái được gọi là an toàn nếu hệ thống tìm được ít nhất một **Chuỗi an toàn (Safe Sequence)** `⟨ P_1, P_2, ..., P_n ⟩` sao cho nhu cầu tài nguyên của `P_i` có thể được đáp ứng bởi tài nguyên hiện rảnh cộng với tài nguyên đang do các tiến trình trước đó `P_j (j < i)` nắm giữ.
   * Trạng thái an toàn đảm bảo không bế tắc; trạng thái không an toàn (unsafe state) *có thể* dẫn đến bế tắc.
-* **Thuật toán Đồ thị Cấp phát Tài nguyên (cho tài nguyên 1 thể hiện)**: Sử dụng thêm **Cung yêu cầu trước (Claim edge)** \\(P_i \rightarrow R_j\\) (đường nét đứt). Chỉ cấp tài nguyên nếu chuyển claim edge thành assignment edge không tạo ra chu trình.
+* **Thuật toán Đồ thị Cấp phát Tài nguyên (cho tài nguyên 1 thể hiện)**: Sử dụng thêm **Cung yêu cầu trước (Claim edge)** `P_i → R_j` (đường nét đứt). Chỉ cấp tài nguyên nếu chuyển claim edge thành assignment edge không tạo ra chu trình.
 * **Thuật toán Ngân hàng (Banker's Algorithm cho tài nguyên nhiều thể hiện)**:
   * Khi tiến trình yêu cầu tài nguyên, hệ thống giả lập việc cấp phát và chạy **Thuật toán An toàn (Safety Algorithm)**.
   * Quản lý các cấu trúc dữ liệu: `Available` (tài nguyên khả dụng), `Max` (nhu cầu tối đa), `Allocation` (đã cấp phát), và `Need = Max - Allocation`.
@@ -43,7 +43,7 @@ Yêu cầu tiến trình khai báo trước **số lượng tài nguyên tối �
 
 #### **6. Phát hiện & Phục hồi Bế tắc (Deadlock Detection & Recovery)**
 * **Phát hiện Bế tắc**:
-  * *Tài nguyên 1 thể hiện*: Sử dụng **Đồ thị Chờ (Wait-for Graph)** thu gọn từ RAG; định kỳ tìm chu trình với chi phí \\(O(n^2)\\).
+  * *Tài nguyên 1 thể hiện*: Sử dụng **Đồ thị Chờ (Wait-for Graph)** thu gọn từ RAG; định kỳ tìm chu trình với chi phí `O(n^2)`.
   * *Tài nguyên nhiều thể hiện*: Sử dụng thuật toán tương tự Banker's Algorithm để kiểm tra xem có tập tiến trình nào bị nghẽn không.
 * **Phục hồi từ Bế tắc**:
   1. **Chấm dứt tiến trình (Process Termination)**: Hủy bỏ tất cả các tiến trình bị bế tắc, hoặc hủy bỏ từng tiến trình một cho đến khi loại bỏ được chu trình bế tắc.
